@@ -1,0 +1,297 @@
+/* App container - full screen layout */
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+/* VR Scene - fills entire background */
+.vr-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Enhanced UI Overlay with futuristic design - Horizontal Top Bar */
+.ui-overlay {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: linear-gradient(135deg, rgba(15, 12, 41, 0.95), rgba(48, 43, 99, 0.85));
+  backdrop-filter: blur(20px);
+  padding: 15px 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 
+              0 5px 15px rgba(102, 126, 234, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(102, 126, 234, 0.3);
+  min-width: 600px;
+  max-width: 90vw;
+  animation: slideInTop 0.8s ease-out;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Enhanced slide in animation from top */
+@keyframes slideInTop {
+  from {
+    transform: translateX(-50%) translateY(-100%);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Enhanced game title with glow effect - horizontal layout */
+.ui-overlay h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-shadow: 0 0 20px rgba(102, 126, 234, 0.8),
+               0 0 40px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+/* Score container - horizontal layout */
+.score-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Main score display - compact horizontal */
+.main-score {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4),
+              inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 120px;
+}
+
+.main-score h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Combo score display - compact */
+.combo-score {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(240, 147, 251, 0.4);
+  animation: pulse 2s infinite;
+  min-width: 100px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.combo-score h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* High score display - compact */
+.high-score {
+  background: linear-gradient(135deg, #ffd93d, #ffb700);
+  color: #333;
+  padding: 8px 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(255, 217, 61, 0.3);
+  min-width: 100px;
+}
+
+.high-score h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Game stats container - horizontal */
+.game-stats {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Level display - compact */
+.level-display {
+  background: linear-gradient(135deg, #6bcf7f, #4a9d5a);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(107, 207, 127, 0.3);
+  white-space: nowrap;
+}
+
+/* Power-up display - compact */
+.power-up-display {
+  background: linear-gradient(135deg, #e056fd, #b834a4);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(224, 86, 253, 0.3);
+  animation: glow 1s infinite alternate;
+  white-space: nowrap;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 4px 12px rgba(224, 86, 253, 0.3); }
+  to { box-shadow: 0 4px 20px rgba(224, 86, 253, 0.6); }
+}
+
+/* Enhanced reset button - compact */
+.reset-button {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4),
+              inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.reset-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(255, 107, 107, 0.6);
+  background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+}
+
+.reset-button:active {
+  transform: translateY(-1px);
+}
+
+/* Instructions - hidden in horizontal layout */
+.instructions {
+  display: none;
+}
+
+/* Responsive design for horizontal layout */
+@media (max-width: 768px) {
+  .ui-overlay {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 15px;
+    min-width: auto;
+    max-width: 95vw;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .ui-overlay h1 {
+    font-size: 1.2rem;
+    order: -1;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+  
+  .score-container {
+    gap: 8px;
+  }
+  
+  .main-score h2 {
+    font-size: 1rem;
+  }
+  
+  .combo-score h3 {
+    font-size: 0.9rem;
+  }
+  
+  .high-score h4 {
+    font-size: 0.8rem;
+  }
+  
+  .game-stats {
+    gap: 5px;
+  }
+  
+  .level-display, .power-up-display {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+  }
+  
+  .reset-button {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ui-overlay {
+    gap: 5px;
+  }
+  
+  .score-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* VR-specific styling with enhanced effects */
+@media (min-width: 1200px) {
+  .ui-overlay {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+                0 10px 20px rgba(102, 126, 234, 0.4),
+                inset 0 2px 0 rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Loading animation - horizontal */
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0px); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.ui-overlay {
+  animation: slideInTop 0.8s ease-out, float 6s ease-in-out infinite;
+}
